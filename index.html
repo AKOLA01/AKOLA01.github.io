@@ -129,6 +129,8 @@ nav a{padding:10px 0;transition:color .2s}nav a:hover{color:var(--blue2)}
 .socials svg{width:26px;height:26px;fill:currentColor}
 footer{padding:28px 0 40px;font:11px/1.6 "Geist Mono",monospace;letter-spacing:.2em;color:var(--mute);text-transform:uppercase;text-align:center}
 :focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+.skip-link{position:fixed;top:-80px;left:16px;z-index:110;padding:12px 16px;background:#fff;color:#000;border-radius:8px;font-weight:700}
+.skip-link:focus{top:16px}
 
 
 /* loader */
@@ -198,13 +200,14 @@ nav a.on{color:var(--blue2)}
 </style>
 </head>
 <body class="loading">
+<a class="skip-link" href="#main-content">Skip to main content</a>
 <div id="loader" aria-hidden="true">
   <svg viewBox="0 0 40 40"><path d="M3 34 13 6 23 34M7.5 23h11M37 6 22 21.5 37 34"/></svg>
   <div class="ld-name" id="ldName">Abdullah Kola — Portfolio</div>
   <div class="ld-num" id="ldNum">000</div>
   <div class="ld-bar" id="ldBar"></div>
 </div>
-<div id="prog"></div><div class="cur" id="cur"></div><div class="ring" id="ring"></div>
+<div id="prog" aria-hidden="true"></div><div class="cur" id="cur" aria-hidden="true"></div><div class="ring" id="ring" aria-hidden="true"></div>
 
 <nav aria-label="Main">
   <div class="l"><a href="#career">Career</a><a href="#about">About</a></div>
@@ -212,6 +215,7 @@ nav a.on{color:var(--blue2)}
   <div class="r"><a href="#projects">Projects</a><a href="#achievements">Achievements</a></div>
 </nav>
 
+<main id="main-content">
 <header class="hero" id="top">
   <div class="fig"><canvas id="halftone" role="img" aria-label="Dot-matrix portrait of Abdullah Kola"></canvas></div>
   <div class="role" data-hero>/ Data Analyst &amp; Data Engineer</div>
@@ -235,7 +239,7 @@ nav a.on{color:var(--blue2)}
       <div class="stats rv"><div><b data-count="4">0</b><span>Projects</span></div><div><b data-count="1">0</b><span>Internship</span></div><div><b data-count="4">0</b><span>Certifications</span></div><div><b data-count="21">0</b><span>Skills</span></div></div>
     </div>
     <div>
-      <div class="fig globe rv" style="--d:.15s"><canvas id="globe" aria-label="Dotted globe marking Mangaluru, India"></canvas></div>
+      <div class="fig globe rv" style="--d:.15s"><canvas id="globe" role="img" aria-label="Dotted globe marking Mangaluru, India"></canvas></div>
       <div class="globe-cap">Mangaluru, India<span>12.9141° N, 74.8560° E</span></div>
     </div>
   </div>
@@ -277,7 +281,7 @@ nav a.on{color:var(--blue2)}
     <div class="eyebrow" data-scramble>— Skills</div>
     <div class="graph-top"><span>Move cursor near a link to trace</span><span id="gcount"></span></div>
   </div>
-  <div class="fig graph"><canvas id="graph" aria-label="Skills network graph"></canvas></div>
+  <div class="fig graph"><canvas id="graph" role="img" aria-label="Skills network graph"></canvas></div>
 </section>
 
 <section class="band" id="achievements">
@@ -292,7 +296,7 @@ nav a.on{color:var(--blue2)}
   <div class="fig"><canvas id="cloud" aria-hidden="true"></canvas></div>
   <div class="wrap">
     <div class="c-top"><span class="eyebrow" data-scramble>— Get in touch</span><span class="eyebrow">Now accepting inquiries</span></div>
-    <button class="email" id="email" title="Click to copy">kolaabdullah01<em>@</em>gmail.com</button>
+    <button class="email" id="email" type="button" title="Click to copy" aria-label="Copy email address to clipboard">kolaabdullah01<em>@</em>gmail.com</button>
     <div class="copy-note" id="copyNote" aria-live="polite"></div>
     <div class="marquee"><div id="mq"></div></div>
     <div class="socials rv">
@@ -303,6 +307,7 @@ nav a.on{color:var(--blue2)}
     </div>
   </div>
 </section>
+</main>
 <footer>© 2026 Abdullah Kola · Built with data &amp; dots</footer>
 
 <script>
